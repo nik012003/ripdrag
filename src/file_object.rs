@@ -33,10 +33,10 @@ impl MimeType for gio::File {
 impl FileObject {
     pub fn new(file: &gio::File) -> Self {
         let obj = Object::builder().property("file", file);
-        let icon_name = gio::content_type_get_generic_icon_name(&file.mime_type());
+        let gicon = gio::content_type_get_icon(&file.mime_type());
         // use the default thumbnail
         let icon = gtk::Image::builder()
-            .icon_name(icon_name.unwrap_or(glib::GString::format(format_args!("text/default"))))
+            .gicon(&gicon)
             .pixel_size(ARGS.get().unwrap().icon_size)
             .build();
         let obj = obj.property("thumbnail", icon).build();
